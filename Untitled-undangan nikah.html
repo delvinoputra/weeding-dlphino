@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding Of Delphino</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f8f5f0;
+    color: #333;
+    overflow-x: hidden;
+    @media (max-width: 600px) {
+
+.cover h1{
+font-size:35px;
+}
+
+h2{
+font-size:28px;
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.gallery img{
+width:250px;
+height:350px;
+object-fit:cover;
+border-radius:15px;
+margin:10px;
+
+}
+
+.countdown{
+font-size:18px;
+}
+
+input{
+width:90%;
+}
+
+iframe{
+height:250px;
+}
+
+}@media (max-width: 600px) {
+
+.cover h1{
+font-size:35px;
+}
+
+h2{
+font-size:28px;
+}
+
+.gallery img{
+width:90%;
+height:auto;
+}
+
+.countdown{
+font-size:18px;
+}
+
+input{
+width:90%;
+}
+
+iframe{
+height:250px;
+}
+
+}@media (max-width: 600px) {
+
+.cover h1{
+font-size:35px;
+}
+
+h2{
+font-size:28px;
+}
+
+.gallery img{
+width:90%;
+height:auto;
+}
+
+.countdown{
+font-size:18px;
+}
+
+input{
+width:90%;
+}
+
+iframe{
+height:250px;
+}
+
+}
+}
+
+.cover {
+    position: fixed;
+    width:100%;
+    height:100vh;
+    background: linear-gradient(to bottom,#bfa046,#f5e6b3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:999;
+    text-align:center;
+    color:white;
+}
+
+.cover h1 {
+    font-family:'Playfair Display', serif;
+    font-size:50px;
+}
+
+.cover button {
+    margin-top:20px;
+    padding:12px 30px;
+    border:none;
+    background:white;
+    color:#bfa046;
+    font-weight:bold;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+.section {
+    padding:80px 20px;
+    text-align:center;
+    animation: fadeIn 2s ease;
+}
+
+h2 {
+    font-family:'Playfair Display', serif;
+    font-size:35px;
+    margin-bottom:20px;
+    color:#bfa046;
+}
+
+.countdown {
+    font-size:22px;
+    font-weight:bold;
+}
+
+.gallery img {
+   
+    width:200px;
+    height:320px;
+    object-fit:cover;
+    border-radius:15px;
+    margin:10px;
+    transition:0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+button.rsvp {
+    padding:12px 25px;
+    background:#bfa046;
+    color:white;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+input {
+    padding:10px;
+    width:80%;
+    max-width:300px;
+    margin:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+footer {
+    padding:40px;
+    background:#bfa046;
+    color:white;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+    <h3>The Wedding Of</h3>
+    <h1>Delphino & Pasangan</h1>
+    <button onclick="bukaUndangan()">Buka Undangan</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="musik" loop>
+    <source src="Westlife -  Beautiful in white (Lyrics).mp3" type="audio/mpeg">
+</audio>
+
+<!-- CONTENT -->
+ <div class="section">
+    <h2>Salam Sejahtera</h2>
+    <p>Tuhan membuat segala sesuatu indah pada waktuNya.</p>
+    <p>Aku mungkin tidak sempurna, tapi aku bersyukur Tuhan menyempurnakan</p>
+    <p>hidupku dengan menghadirkanmu sebagai pasangan</p>
+ </div>
+<div class="section">
+    <h2>Save The Date</h2>
+    <p>11 November 2026</p>
+    <div class="countdown" id="countdown"></div>
+</div>
+
+<div class="section">
+    <h2>Galeri Kami</h2>
+    <div class="gallery">
+        <img src="2.jpeg">
+        <img src="3.jpeg"> 
+        <img src="4.jpeg">
+        <img src="5.jpeg">
+        <img src="6.jpeg">
+        <img src="7.jpeg">
+    </div>
+</div>
+
+<div class="section">
+    <h2>Lokasi Acara</h2>
+    <iframe 
+      src="https://maps.google.com/maps?q=kuta bali&t=&z=15&ie=UTF8&iwloc=&output=embed"
+width="90%" height="300" style="border-radius:15px;">
+</iframe>
+
+<br><br>
+
+<a href="https://maps.app.goo.gl/pagEz2PfCiUdSmzR8/?q=labuan bajo" target="_blank">
+<button class="rsvp">Buka Google Maps</button>
+</a>
+
+</div>
+
+<div class="section">
+    <h2>RSVP</h2>
+    <input type="text" id="nama" placeholder="Nama Anda"><br>
+    <button class="rsvp" onclick="kirimRSVP()">Konfirmasi Kehadiran</button>
+    <p id="pesan"></p>
+</div>
+
+<footer>
+    © 2026 Wedding Invitation | Delphino & Pasangan
+</footer>
+
+<script>
+function bukaUndangan() {
+    document.getElementById("cover").style.display="none";
+    document.getElementById("musik").play();
+}
+
+const targetDate = new Date("Dec 20, 2026 00:00:00").getTime();
+setInterval(function() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+    const days = Math.floor(distance / (1000*60*60*24));
+    const hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+    document.getElementById("countdown").innerHTML =
+        days+" Hari "+hours+" Jam "+minutes+" Menit";
+},1000);
+
+function kirimRSVP() {
+    let nama=document.getElementById("nama").value;
+    if(nama===""){
+        alert("Isi nama dulu 😊");
+    } else {
+        document.getElementById("pesan").innerHTML=
+        "Terima kasih "+nama+" ❤️ Kami tunggu kehadiran Anda.";
+    }
+}
+</script>
+
+</body>
+</html>
